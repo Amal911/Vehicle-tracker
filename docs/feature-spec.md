@@ -110,3 +110,29 @@ Vehicle tracker/
 └─ frontend/
    └─ vehicle-tracker-web/               (Angular app)
 ```
+
+---
+
+## 7. Build plan
+
+| # | Step | Status |
+|---|------|--------|
+| 1 | Project setup: .NET 10 API, Angular 22, SQL Server Express | Done |
+| 2 | Google sign-in, sessions (JWT + refresh cookie) | Done |
+| 3 | Garage, add/edit/view/remove vehicle | Done |
+| 4 | Service log (with parts, next-due reminders) | Next |
+| 5 | Fuel log (mileage, cost per km) | To do |
+| 6 | Documents (RC, insurance, PUC) with expiry reminders | To do |
+| 7 | Expenses | To do |
+| 8 | Reminders screen + "Needs attention" on the garage | To do |
+| 9 | Vehicle photo and file attachments | To do |
+| 10 | Dashboard totals | To do |
+| 11 | **Deployment (final task)** — free hosting on Azure | To do |
+
+### Step 11 — Deployment plan (free)
+
+- **Database:** Azure SQL Database free offer (100,000 vCore seconds, 32 GB per month; auto-pauses instead of billing when the limit is reached).
+- **App:** one Azure App Service on the F1 Free plan at `https://<name>.azurewebsites.net`. The .NET API also serves the built Angular app, so the site stays single-origin and the refresh-token cookie keeps working.
+- **Code changes:** serve Angular from the API (`wwwroot` + fallback to `index.html`); production settings (Azure SQL connection string, new `Jwt:Key`) in App Service configuration, not in files; one-command publish script or GitHub Actions workflow.
+- **Google:** add the `azurewebsites.net` address as an authorised JavaScript origin.
+- **Known limits:** first load after idle takes 10–30 s (app and database wake up); 60 CPU minutes/day on F1; no custom domain with HTTPS on the free plan.

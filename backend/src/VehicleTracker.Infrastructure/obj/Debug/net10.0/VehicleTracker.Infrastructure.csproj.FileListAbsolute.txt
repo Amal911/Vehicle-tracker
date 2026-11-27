@@ -13,3 +13,4 @@ D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\ne
 D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\refint\VehicleTracker.Infrastructure.dll
 D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.pdb
 D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\ref\VehicleTracker.Infrastructure.dll
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.sourcelink.json

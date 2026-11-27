@@ -174,3 +174,4 @@ D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Api\obj\Debug\net10.0\refin
 D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Api\obj\Debug\net10.0\VehicleTracker.Api.pdb
 D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Api\obj\Debug\net10.0\VehicleTracker.Api.genruntimeconfig.cache
 D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Api\obj\Debug\net10.0\ref\VehicleTracker.Api.dll
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Api\obj\Debug\net10.0\VehicleTracker.Api.sourcelink.json
