@@ -1,0 +1,50 @@
+<div class="login">
+  <section class="hero">
+    <div class="brand-row">
+      <span class="logo"><app-icon name="car" [size]="22" /></span>
+      <span class="brand">Vehicle Tracker</span>
+    </div>
+
+    <div class="pitch">
+      <h1>Every service, fill-up and renewal — for each of your vehicles.</h1>
+      <p>Keep your car and bike records in one place, and get reminded before insurance, PUC or a service falls due.</p>
+    </div>
+
+    <ul class="features">
+      <li><app-icon name="wrench" [size]="20" />Service history with invoices</li>
+      <li><app-icon name="fuel" [size]="20" />Fuel log with automatic mileage</li>
+      <li><app-icon name="file" [size]="20" />RC, insurance and PUC with expiry alerts</li>
+    </ul>
+  </section>
+
+  <section class="signin">
+    <div class="card panel">
+      <div class="heading">
+        <h2>Sign in</h2>
+        <p>Use your Google account. New here? Signing in creates your garage.</p>
+      </div>
+
+      @if (error(); as message) {
+        <p class="alert-error" role="alert">{{ message }}</p>
+      }
+
+      @if (status() === 'not-configured') {
+        <p class="alert-error" role="alert">
+          Google sign-in isn't set up yet. Add your Google Client ID to
+          <code>backend/src/VehicleTracker.Api/appsettings.json</code> and restart the API.
+        </p>
+      }
+
+      <div class="google-button" #googleButton [class.hidden]="status() === 'not-configured'"></div>
+
+      @if (status() === 'loading') {
+        <p class="hint">Loading Google sign-in…</p>
+      }
+      @if (status() === 'signing-in') {
+        <p class="hint" role="status">Signing you in…</p>
+      }
+
+      <p class="privacy">We only read your name, email and profile picture. Your vehicle records are private to your account.</p>
+    </div>
+  </section>
+</div>

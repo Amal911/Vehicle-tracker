@@ -1,0 +1,70 @@
+<div class="page">
+  <a class="back-link" routerLink="/"><app-icon name="back" [size]="16" />Garage</a>
+
+  @if (error(); as message) {
+    <p class="alert-error" role="alert">{{ message }}</p>
+  }
+
+  @if (vehicle(); as v) {
+    <header class="vehicle-header">
+      <div class="photo"><app-icon [name]="v.vehicleType === 'Bike' ? 'bike' : 'car'" [size]="36" [stroke]="1.5" /></div>
+      <div class="names">
+        <h1 class="page-title">{{ title() }}</h1>
+        <div class="meta">
+          <span class="plate">{{ v.registrationNumber }}</span>
+          <span class="chip">{{ v.vehicleType }} · {{ v.fuelType }}</span>
+          @if (v.year || v.color) {
+            <span class="muted">{{ v.year }}{{ v.year && v.color ? ' · ' : '' }}{{ v.color }}</span>
+          }
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-secondary" [routerLink]="['/vehicles', v.id, 'edit']">Edit vehicle</a>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Vehicle sections">
+      @for (t of tabs; track t.id) {
+        <button type="button" role="tab" class="tab" [class.active]="tab() === t.id"
+                [attr.aria-selected]="tab() === t.id" (click)="tab.set(t.id)">{{ t.label }}</button>
+      }
+    </div>
+
+    @if (tab() === 'overview') {
+      <div class="stat-tiles">
+        <div class="card stat-tile"><span class="label">Odometer</span><span class="value">{{ v.currentOdometer | number }} km</span></div>
+        <div class="card stat-tile">
+          <span class="label">Avg mileage</span>
+          <span class="value">{{ v.averageMileage !== null ? (v.averageMileage | number: '1.1-1') + ' ' + v.mileageUnit : '—' }}</span>
+        </div>
+      </div>
+
+      <section class="card details" aria-labelledby="details-heading">
+        <h2 id="details-heading" class="section-title">Vehicle details</h2>
+        <dl>
+          <div><dt>Make / model</dt><dd>{{ v.make }} {{ v.model }}</dd></div>
+          <div><dt>Variant</dt><dd>{{ v.variant ?? '—' }}</dd></div>
+          <div><dt>Year</dt><dd>{{ v.year ?? '—' }}</dd></div>
+          <div><dt>Fuel type</dt><dd>{{ v.fuelType }}</dd></div>
+          <div><dt>VIN / chassis no.</dt><dd>{{ v.vin ?? '—' }}</dd></div>
+          <div><dt>Engine no.</dt><dd>{{ v.engineNumber ?? '—' }}</dd></div>
+          <div><dt>Purchase date</dt><dd>{{ v.purchaseDate ? (v.purchaseDate | date: 'd MMM y') : '—' }}</dd></div>
+          <div><dt>Purchase price</dt><dd>{{ v.purchasePrice !== null ? (v.purchasePrice | currency: 'INR' : 'symbol' : '1.0-0') : '—' }}</dd></div>
+        </dl>
+      </section>
+
+      <div class="danger">
+        <button type="button" class="btn btn-secondary" (click)="remove()" [disabled]="removing()">
+          {{ removing() ? 'Removing…' : 'Remove from garage' }}
+        </button>
+      </div>
+    } @else {
+      <section class="card coming-soon">
+        <p class="section-title">Coming next</p>
+        <p class="subtitle">This section will be built in the next step.</p>
+      </section>
+    }
+  } @else if (!error()) {
+    <p class="subtitle" role="status">Loading…</p>
+  }
+</div>

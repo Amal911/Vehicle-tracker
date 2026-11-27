@@ -1,0 +1,15 @@
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\bin\Debug\net10.0\VehicleTracker.Infrastructure.deps.json
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\bin\Debug\net10.0\VehicleTracker.Infrastructure.dll
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\bin\Debug\net10.0\VehicleTracker.Infrastructure.pdb
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\bin\Debug\net10.0\VehicleTracker.Domain.dll
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\bin\Debug\net10.0\VehicleTracker.Domain.pdb
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.csproj.AssemblyReference.cache
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.AssemblyInfoInputs.cache
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.AssemblyInfo.cs
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleT.5CCA4712.Up2Date
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.dll
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\refint\VehicleTracker.Infrastructure.dll
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\VehicleTracker.Infrastructure.pdb
+D:\Claude\Vehicle tracker\backend\src\VehicleTracker.Infrastructure\obj\Debug\net10.0\ref\VehicleTracker.Infrastructure.dll

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add vehicle — Vehicle Tracker</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:#CBD5E1;font-size:14px;font-weight:500;min-height:44px;box-sizing:border-box}
+.nav:hover{background:#1E293B;color:#FFFFFF}
+.vt{container-type:inline-size}
+.mtop,.mnav{display:none}
+@container (max-width:760px){.side{display:none!important}.mtop,.mnav{display:flex!important}.main{padding:20px 16px 24px!important}.vt h1{font-size:26px!important}.vt section{padding:20px 16px!important}}
+label{font-size:13px;font-weight:500;color:#334155}
+input,select{font:inherit;font-size:14px;color:#0F172A;border:1px solid #CBD5E1;border-radius:8px;padding:10px 12px;min-height:44px;box-sizing:border-box;width:100%;background:#FFFFFF}
+input:focus,select:focus{outline:2px solid #1D4ED8;outline-offset:1px;border-color:#1D4ED8}
+.seg{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:6px;padding:10px 20px;min-height:40px;cursor:pointer;display:flex;align-items:center;gap:8px}
+</style>
+</helmet>
+<div class="vt" style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; color: #0F172A; background: #F4F5F7">
+  <header class="mtop" style="flex: 1 1 100%; align-items: center; gap: 10px; background: #0F172A; padding: 12px 16px; box-sizing: border-box">
+    <div style="width: 32px; height: 32px; border-radius: 8px; background: #1D4ED8; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-6h9L18 17M7 17v2M17 17v2M8 14h.01M16 14h.01"></path></svg></div>
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: #FFFFFF">Vehicle Tracker</span>
+    <div style="margin-left: auto; width: 32px; height: 32px; border-radius: 999px; background: #334155; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">YN</div>
+  </header>
+  <nav class="side" aria-label="Main" style="flex: 1 1 240px; max-width: 100%; background: #0F172A; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <div style="width: 36px; height: 36px; border-radius: 8px; background: #1D4ED8; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-6h9L18 17M7 17v2M17 17v2M8 14h.01M16 14h.01"></path></svg>
+      </div>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #FFFFFF">Vehicle Tracker</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a class="nav" href="Main.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Garage</a>
+      <a class="nav" href="Reminders.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></svg>Reminders<span style="margin-left: auto; background: #EA580C; color: #FFFFFF; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 8px">3</span></a>
+      <a class="nav" href="AddVehicle.dc.html" aria-current="page" style="background: #1E293B; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add vehicle</a>
+    </div>
+  </nav>
+
+  <main class="main" style="flex: 999 1 560px; min-width: 0; padding: 32px 48px 48px; box-sizing: border-box">
+    <form style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <a href="Main.dc.html" style="font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 32px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Garage</a>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">Add a vehicle</h1>
+        <p style="margin: 0; color: #475569; font-size: 15px">Only make, model and registration number are required. You can fill the rest later.</p>
+      </div>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Basics</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 500; color: #334155">Vehicle type</span>
+          <div role="radiogroup" aria-label="Vehicle type" style="display: inline-flex; gap: 4px; background: #F1F5F9; padding: 4px; border-radius: 8px; align-self: flex-start">
+            <sc-for list="{{types}}" as="t" hint-placeholder-count="2">
+              <sc-if value="{{t.active}}" hint-placeholder-val="{{ false }}">
+                <button class="seg" type="button" role="radio" aria-checked="true" onClick="{{t.pick}}" style="background: #FFFFFF; color: #1D4ED8; box-shadow: 0 1px 2px rgba(15,23,42,0.12)">{{t.label}}</button>
+              </sc-if>
+              <sc-if value="{{t.inactive}}" hint-placeholder-val="{{ true }}">
+                <button class="seg" type="button" role="radio" aria-checked="false" onClick="{{t.pick}}" style="background: transparent; color: #475569">{{t.label}}</button>
+              </sc-if>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 20px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="make">Make *</label><input id="make" placeholder="{{makeHint}}"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="model">Model *</label><input id="model" placeholder="{{modelHint}}"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="variant">Variant</label><input id="variant" placeholder="e.g. SX 1.5 Petrol"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="year">Year</label><input id="year" inputmode="numeric" placeholder="e.g. 2022"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="color">Colour</label><input id="color" placeholder="e.g. Phantom Black"></div>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Registration</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 20px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="reg">Registration number *</label><input id="reg" placeholder="e.g. KA 01 AB 1234" style="text-transform: uppercase; letter-spacing: 0.04em"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="vin">VIN / chassis number</label><input id="vin" placeholder="17 characters"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="eng">Engine number</label><input id="eng"></div>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Fuel, odometer and purchase</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 20px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="fuel">Fuel type</label>
+            <select id="fuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option><option>Hybrid</option></select></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="odo">Current odometer (km)</label><input id="odo" inputmode="numeric" placeholder="e.g. 29380"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="pdate">Purchase date</label><input id="pdate" type="date"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="price">Purchase price (₹)</label><input id="price" inputmode="numeric"></div>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Photo</h2>
+        <label for="photo" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; color: #475569; font-size: 14px; font-weight: 400">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>
+          <span><span style="color: #1D4ED8; font-weight: 600">Upload a photo</span> or drag it here</span>
+          <span style="font-size: 12px; color: #64748B">JPG or PNG, up to 5 MB</span>
+        </label>
+        <input id="photo" type="file" accept="image/*" style="position: absolute; width: 1px; height: 1px; opacity: 0; min-height: 0; padding: 0; border: 0">
+      </section>
+
+      <div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap">
+        <a href="Main.dc.html" style="display: inline-flex; align-items: center; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-weight: 600; font-size: 14px; padding: 10px 20px; border-radius: 8px; min-height: 44px; box-sizing: border-box">Cancel</a>
+        <a href="VehicleDetail.dc.html" style="display: inline-flex; align-items: center; background: #1D4ED8; color: #FFFFFF; font-weight: 600; font-size: 14px; padding: 10px 24px; border-radius: 8px; min-height: 44px; box-sizing: border-box">Save vehicle</a>
+      </div>
+    </form>
+  </main>
+  <nav class="mnav" aria-label="Main (mobile)" style="position: sticky; bottom: 0; flex: 1 1 100%; background: #FFFFFF; border-top: 1px solid #E2E8F0; justify-content: space-around; padding: 4px 8px; box-sizing: border-box; z-index: 10">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 72px; min-height: 52px; font-size: 12px; font-weight: 500; color: #475569"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Garage</a>
+    <a href="Reminders.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 72px; min-height: 52px; font-size: 12px; font-weight: 500; color: #475569"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></svg>Reminders</a>
+    <a href="AddVehicle.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 72px; min-height: 52px; font-size: 12px; font-weight: 600; color: #1D4ED8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add vehicle</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1380}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { type: 'car' }; }
+  renderVals() {
+    const type = this.state.type;
+    return {
+      types: [['car', 'Car'], ['bike', 'Bike']].map(([id, label]) => ({ label, active: type === id, inactive: type !== id, pick: () => this.setState({ type: id }) })),
+      makeHint: type === 'car' ? 'e.g. Hyundai' : 'e.g. Royal Enfield',
+      modelHint: type === 'car' ? 'e.g. Creta' : 'e.g. Classic 350'
+    };
+  }
+}
+</script>
+</body>
+</html>

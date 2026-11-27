@@ -1,0 +1,225 @@
+// Design tokens from the UI design canvas (ui-design/README.md)
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #475569;
+  --muted-2: #64748b;
+  --line: #e2e8f0;
+  --line-2: #f1f5f9;
+  --control-line: #cbd5e1;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --nav: #0f172a;
+  --nav-2: #1e293b;
+  --soon-bg: #ffedd5;
+  --soon: #9a3412;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --ok-bg: #dcfce7;
+  --ok: #166534;
+  --chip-bg: #dbeafe;
+  --chip: #1e40af;
+  --radius: 12px;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  &:hover {
+    color: var(--primary-dark);
+  }
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+// ---------- Page layout ----------
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stat-tile {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .label { font-size: 13px; color: var(--muted-2); }
+  .value { font-family: var(--font-display); font-size: 26px; font-weight: 600; }
+}
+
+// ---------- Buttons, chips ----------
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  &:hover:not(:disabled) { background: var(--primary-dark); color: #fff; }
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--control-line);
+  &:hover:not(:disabled) { border-color: #94a3b8; color: var(--ink); }
+}
+
+.chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--chip-bg);
+  color: var(--chip);
+}
+
+// ---------- Forms ----------
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 20px;
+}
+
+input:not([type='radio']):not([type='checkbox']),
+select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+
+  &:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+  &.ng-invalid.ng-touched { border-color: var(--bad); }
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--bad);
+}
+
+.alert-error {
+  background: var(--bad-bg);
+  color: var(--bad);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// ---------- Phone ----------
+@media (max-width: 760px) {
+  .page-title { font-size: 26px; }
+}

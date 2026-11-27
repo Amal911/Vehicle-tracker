@@ -1,0 +1,114 @@
+<form class="page narrow" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <a class="back-link" [routerLink]="isEdit() ? ['/vehicles', id()] : ['/']">
+    <app-icon name="back" [size]="16" />{{ isEdit() ? 'Vehicle' : 'Garage' }}
+  </a>
+
+  <div>
+    <h1 class="page-title">{{ isEdit() ? 'Edit vehicle' : 'Add a vehicle' }}</h1>
+    <p class="subtitle">Only make, model and registration number are required. You can fill the rest later.</p>
+  </div>
+
+  @if (error(); as message) {
+    <p class="alert-error" role="alert">{{ message }}</p>
+  }
+
+  @if (loading()) {
+    <p class="subtitle" role="status">Loading…</p>
+  } @else {
+    <section class="card form-section">
+      <h2 class="section-title">Basics</h2>
+
+      <fieldset class="type-toggle">
+        <legend>Vehicle type</legend>
+        <div class="segments">
+          @for (type of vehicleTypes; track type) {
+            <label class="segment" [class.on]="form.controls.vehicleType.value === type">
+              <input type="radio" class="visually-hidden" formControlName="vehicleType" [value]="type" />
+              <app-icon [name]="type === 'Bike' ? 'bike' : 'car'" [size]="18" />{{ type }}
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="make">Make *</label>
+          <input id="make" formControlName="make" [placeholder]="makeHint()" autocomplete="off" />
+          @if (showError('make')) { <span class="field-error">Enter the make.</span> }
+        </div>
+        <div class="field">
+          <label for="model">Model *</label>
+          <input id="model" formControlName="model" [placeholder]="modelHint()" autocomplete="off" />
+          @if (showError('model')) { <span class="field-error">Enter the model.</span> }
+        </div>
+        <div class="field">
+          <label for="variant">Variant</label>
+          <input id="variant" formControlName="variant" placeholder="e.g. SX 1.5 Petrol" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="year">Year</label>
+          <input id="year" type="number" inputmode="numeric" formControlName="year" placeholder="e.g. 2022" [max]="maxYear" />
+          @if (showError('year')) { <span class="field-error">Enter a year between 1950 and {{ maxYear }}.</span> }
+        </div>
+        <div class="field">
+          <label for="color">Colour</label>
+          <input id="color" formControlName="color" placeholder="e.g. Phantom Black" autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-section">
+      <h2 class="section-title">Registration</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label for="reg">Registration number *</label>
+          <input id="reg" class="upper" formControlName="registrationNumber" placeholder="e.g. KA 01 AB 1234" autocomplete="off" />
+          @if (showError('registrationNumber')) { <span class="field-error">Enter the registration number.</span> }
+        </div>
+        <div class="field">
+          <label for="vin">VIN / chassis number</label>
+          <input id="vin" class="upper" formControlName="vin" placeholder="17 characters" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="engine">Engine number</label>
+          <input id="engine" class="upper" formControlName="engineNumber" autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-section">
+      <h2 class="section-title">Fuel, odometer and purchase</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label for="fuel">Fuel type</label>
+          <select id="fuel" formControlName="fuelType">
+            @for (fuel of fuelTypes; track fuel) {
+              <option [value]="fuel">{{ fuel }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="odo">Current odometer (km) *</label>
+          <input id="odo" type="number" inputmode="numeric" min="0" formControlName="currentOdometer" />
+          @if (showError('currentOdometer')) { <span class="field-error">Enter the reading in km (0 or more).</span> }
+        </div>
+        <div class="field">
+          <label for="pdate">Purchase date</label>
+          <input id="pdate" type="date" formControlName="purchaseDate" />
+        </div>
+        <div class="field">
+          <label for="price">Purchase price (₹)</label>
+          <input id="price" type="number" inputmode="numeric" min="0" formControlName="purchasePrice" />
+          @if (showError('purchasePrice')) { <span class="field-error">The price can't be negative.</span> }
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-secondary" [routerLink]="isEdit() ? ['/vehicles', id()] : ['/']">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : isEdit() ? 'Save changes' : 'Save vehicle' }}
+      </button>
+    </div>
+  }
+</form>

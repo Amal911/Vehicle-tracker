@@ -1,0 +1,71 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Your garage</h1>
+      @if (vehicles(); as list) {
+        <p class="subtitle">{{ list.length }} {{ list.length === 1 ? 'vehicle' : 'vehicles' }}</p>
+      }
+    </div>
+    <a class="btn btn-primary" routerLink="/vehicles/new"><app-icon name="plus" [size]="16" [stroke]="2.5" />Add vehicle</a>
+  </header>
+
+  @if (error(); as message) {
+    <div class="alert-error" role="alert">
+      {{ message }} <button type="button" class="link-button" (click)="load()">Try again</button>
+    </div>
+  }
+
+  @if (vehicles(); as list) {
+    @if (list.length === 0) {
+      <section class="card empty">
+        <span class="empty-icon"><app-icon name="car" [size]="32" [stroke]="1.5" /></span>
+        <h2 class="section-title">No vehicles yet</h2>
+        <p class="subtitle">Add your first car or bike to start tracking services, fuel and renewals.</p>
+        <a class="btn btn-primary" routerLink="/vehicles/new"><app-icon name="plus" [size]="16" />Add a car or bike</a>
+      </section>
+    } @else {
+      <section aria-labelledby="vehicles-heading" class="section">
+        <h2 id="vehicles-heading" class="section-title">Vehicles</h2>
+        <div class="grid">
+          @for (v of list; track v.id) {
+            <a class="card vehicle" [routerLink]="['/vehicles', v.id]">
+              <div class="photo">
+                <app-icon [name]="v.vehicleType === 'Bike' ? 'bike' : 'car'" [size]="40" [stroke]="1.5" />
+              </div>
+              <div class="body">
+                <div class="title-row">
+                  <div class="names">
+                    <span class="name">{{ v.make }} {{ v.model }}{{ v.variant ? ' ' + v.variant : '' }}</span>
+                    <span class="reg">{{ v.registrationNumber }}</span>
+                  </div>
+                  <span class="chip">{{ v.vehicleType }} · {{ v.fuelType }}</span>
+                </div>
+                <div class="stats">
+                  <div><span class="label">Odometer</span><span class="value">{{ v.currentOdometer | number }} km</span></div>
+                  <div>
+                    <span class="label">Avg mileage</span>
+                    <span class="value">{{ v.averageMileage !== null ? (v.averageMileage | number: '1.1-1') + ' ' + v.mileageUnit : '—' }}</span>
+                  </div>
+                  <div><span class="label">This month</span><span class="value">{{ v.spendThisMonth | currency: 'INR' : 'symbol' : '1.0-0' }}</span></div>
+                </div>
+              </div>
+            </a>
+          }
+          <a class="add-card" routerLink="/vehicles/new"><app-icon name="plus" [size]="28" />Add a car or bike</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="spend-heading" class="section">
+        <h2 id="spend-heading" class="section-title">{{ monthName }} spend · all vehicles</h2>
+        <div class="stat-tiles">
+          <div class="card stat-tile">
+            <span class="label">Total</span>
+            <span class="value">{{ monthTotal() | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+          </div>
+        </div>
+      </section>
+    }
+  } @else if (!error()) {
+    <p class="subtitle" role="status">Loading your vehicles…</p>
+  }
+</div>

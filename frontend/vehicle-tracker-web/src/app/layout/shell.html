@@ -1,0 +1,75 @@
+<ng-template #avatar>
+  @if (auth.user()?.pictureUrl; as picture) {
+    <img class="avatar" [src]="picture" alt="" referrerpolicy="no-referrer" width="36" height="36" />
+  } @else {
+    <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+  }
+</ng-template>
+
+<div class="shell">
+  <!-- Phone: top bar -->
+  <header class="mtop">
+    <span class="logo"><app-icon name="car" [size]="18" /></span>
+    <span class="brand">Vehicle Tracker</span>
+    <details class="mtop-menu">
+      <summary aria-label="Account menu">
+        <ng-container [ngTemplateOutlet]="avatar" />
+      </summary>
+      <div class="mtop-panel card">
+        <span class="name">{{ auth.user()?.name }}</span>
+        <span class="email">{{ auth.user()?.email }}</span>
+        <button type="button" class="btn btn-secondary" (click)="signOut()">
+          <app-icon name="logout" />Sign out
+        </button>
+      </div>
+    </details>
+  </header>
+
+  <!-- Desktop: sidebar -->
+  <nav class="side" aria-label="Main">
+    <a class="side-brand" routerLink="/">
+      <span class="logo"><app-icon name="car" [size]="20" /></span>
+      <span class="brand">Vehicle Tracker</span>
+    </a>
+
+    <div class="side-links">
+      <a class="nav" routerLink="/" [class.active]="section() === 'garage'" [attr.aria-current]="section() === 'garage' ? 'page' : null">
+        <app-icon name="home" />Garage
+      </a>
+      <a class="nav" routerLink="/reminders" [class.active]="section() === 'reminders'" [attr.aria-current]="section() === 'reminders' ? 'page' : null">
+        <app-icon name="bell" />Reminders
+      </a>
+      <a class="nav" routerLink="/vehicles/new" [class.active]="section() === 'add'" [attr.aria-current]="section() === 'add' ? 'page' : null">
+        <app-icon name="plus" />Add vehicle
+      </a>
+    </div>
+
+    <div class="side-user">
+      <ng-container [ngTemplateOutlet]="avatar" />
+      <div class="who">
+        <span class="name">{{ auth.user()?.name }}</span>
+        <span class="email">{{ auth.user()?.email }}</span>
+      </div>
+      <button type="button" class="signout" (click)="signOut()" aria-label="Sign out" title="Sign out">
+        <app-icon name="logout" />
+      </button>
+    </div>
+  </nav>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+
+  <!-- Phone: bottom tab bar -->
+  <nav class="mnav" aria-label="Main (mobile)">
+    <a routerLink="/" [class.active]="section() === 'garage'" [attr.aria-current]="section() === 'garage' ? 'page' : null">
+      <app-icon name="home" [size]="22" />Garage
+    </a>
+    <a routerLink="/reminders" [class.active]="section() === 'reminders'" [attr.aria-current]="section() === 'reminders' ? 'page' : null">
+      <app-icon name="bell" [size]="22" />Reminders
+    </a>
+    <a routerLink="/vehicles/new" [class.active]="section() === 'add'" [attr.aria-current]="section() === 'add' ? 'page' : null">
+      <app-icon name="plus" [size]="22" />Add vehicle
+    </a>
+  </nav>
+</div>

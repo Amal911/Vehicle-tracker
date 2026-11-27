@@ -1,0 +1,7 @@
+@api = http://localhost:5299
+
+### Health check: should return 401 (sign-in required)
+GET {{api}}/api/vehicles
+
+### OpenAPI document (Development only)
+GET {{api}}/openapi/v1.json
